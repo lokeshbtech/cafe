@@ -1,0 +1,200 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Jerry Cafe</title>
+    <style>
+        /* General Styles */
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background-color: #f2f2f2;
+            margin: 0;
+            padding: 0;
+        }
+        header {
+            background-color: #ff6b6b;
+            color: #fff;
+            text-align: center;
+            padding: 20px 0;
+            font-size: 2rem;
+            font-weight: bold;
+        }
+
+        /* Menu Grid */
+        #menu {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 20px;
+            padding: 20px;
+        }
+        .menu-item {
+            background-color: #fff;
+            border-radius: 10px;
+            box-shadow: 0 4px 8px rgba(0,0,0,0.1);
+            padding: 20px;
+            text-align: center;
+            transition: transform 0.2s, box-shadow 0.2s;
+        }
+        .menu-item:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 15px rgba(0,0,0,0.2);
+        }
+        .menu-item h3 {
+            margin: 0 0 10px;
+            color: #333;
+        }
+        .menu-item p {
+            margin: 0 0 15px;
+            font-size: 1.1rem;
+            color: #666;
+        }
+        .menu-item button {
+            background-color: #ff6b6b;
+            color: #fff;
+            border: none;
+            padding: 10px 20px;
+            border-radius: 5px;
+            cursor: pointer;
+            font-weight: bold;
+            transition: background-color 0.2s;
+        }
+        .menu-item button:hover {
+            background-color: #ff3b3b;
+        }
+
+        /* Order Summary */
+        #order-summary {
+            background-color: #fff;
+            margin: 20px;
+            padding: 20px;
+            border-radius: 10px;
+            box-shadow: 0 4px 8px rgba(0,0,0,0.1);
+        }
+        #order-summary h2 {
+            margin-top: 0;
+        }
+        #order-list {
+            list-style: none;
+            padding: 0;
+        }
+        #order-list li {
+            padding: 8px 0;
+            border-bottom: 1px solid #ddd;
+        }
+        #total-amount {
+            font-weight: bold;
+            color: #ff6b6b;
+        }
+        #order-summary button {
+            background-color: #4caf50;
+            color: #fff;
+            border: none;
+            padding: 12px 25px;
+            border-radius: 5px;
+            cursor: pointer;
+            font-size: 1rem;
+            margin-top: 10px;
+        }
+        #order-summary button:hover {
+            background-color: #45a049;
+        }
+
+        /* Footer */
+        footer {
+            text-align: center;
+            padding: 15px 0;
+            background-color: #ff6b6b;
+            color: #fff;
+            position: fixed;
+            width: 100%;
+            bottom: 0;
+        }
+    </style>
+</head>
+<body>
+    <header>Welcome to Jerry Cafe</header>
+
+    <div id="menu">
+        <div class="menu-item">
+            <h3>Tea</h3>
+            <p>Price: 10</p>
+            <button onclick="addToOrder('Tea', 10)">Add</button>
+        </div>
+        <div class="menu-item">
+            <h3>Coffee</h3>
+            <p>Price: 15</p>
+            <button onclick="addToOrder('Coffee', 15)">Add</button>
+        </div>
+        <div class="menu-item">
+            <h3>Boost</h3>
+            <p>Price: 20</p>
+            <button onclick="addToOrder('Boost', 20)">Add</button>
+        </div>
+        <div class="menu-item">
+            <h3>Horlicks</h3>
+            <p>Price: 20</p>
+            <button onclick="addToOrder('Horlicks', 20)">Add</button>
+        </div>
+        <div class="menu-item">
+            <h3>Samosa</h3>
+            <p>Price: 10</p>
+            <button onclick="addToOrder('Samosa', 10)">Add</button>
+        </div>
+        <div class="menu-item">
+            <h3>Burger</h3>
+            <p>Price: 59</p>
+            <button onclick="addToOrder('Burger', 59)">Add</button>
+        </div>
+        <div class="menu-item">
+            <h3>Pizza</h3>
+            <p>Price: 99</p>
+            <button onclick="addToOrder('Pizza', 99)">Add</button>
+        </div>
+    </div>
+
+    <div id="order-summary">
+        <h2>Your Order</h2>
+        <ul id="order-list"></ul>
+        <p>Total Amount: <span id="total-amount">0</span></p>
+        <button onclick="checkout()">Checkout</button>
+    </div>
+
+    <footer>
+        &copy; 2025 Jerry Cafe
+    </footer>
+
+    <script>
+        let totalAmount = 0;
+        let orderList = [];
+
+        function addToOrder(item, price) {
+            orderList.push(item);
+            totalAmount += price;
+
+            const orderListElement = document.getElementById('order-list');
+            orderListElement.innerHTML = '';
+            orderList.forEach(i => {
+                const li = document.createElement('li');
+                li.textContent = i;
+                orderListElement.appendChild(li);
+            });
+
+            document.getElementById('total-amount').textContent = totalAmount;
+        }
+
+        function checkout() {
+            if(orderList.length === 0){
+                alert("Your order is empty!");
+            } else {
+                alert(`Thank you for your order!\nTotal Amount: ${totalAmount}`);
+                // Reset order
+                orderList = [];
+                totalAmount = 0;
+                document.getElementById('order-list').innerHTML = '';
+                document.getElementById('total-amount').textContent = totalAmount;
+            }
+        }
+    </script>
+</body>
+</html>
